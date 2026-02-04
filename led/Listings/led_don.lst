@@ -1,0 +1,45 @@
+A51 MACRO ASSEMBLER  LED_DON                                                              02/03/2026 15:03:34 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.2.7.0
+OBJECT MODULE PLACED IN .\Objects\led_don.obj
+ASSEMBLER INVOKED BY: C:\Keil_v5\C51\BIN\A51.EXE led_don.a51 SET(SMALL) DEBUG PRINT(.\Listings\led_don.lst) OBJECT(.\Obj
+                      ects\led_don.obj) EP
+
+LOC  OBJ            LINE     SOURCE
+
+  00A0                 1     led bit p2.0; dinh nghia led tai chan p2.0
+0000                   2     org 00H
+0000                   3     main:
+0000 C2A0              4             clr led; bat led
+0002 12000C            5             lcall delay_500ms; ham delay 500ms
+0005 D2A0              6             setb led; tat led
+0007 12000C            7             lcall delay_500ms
+000A 80F4              8             sjmp main
+000C                   9     delay_500ms:
+000C 7550C8           10             mov 50H, #200
+000F                  11     loop:
+000F 7551FA           12             mov 51H, #250
+0012 D551FD           13             djnz 51H, $
+0015 D550F7           14             djnz 50H, loop
+0018 22               15             ret
+                      16     end
+A51 MACRO ASSEMBLER  LED_DON                                                              02/03/2026 15:03:34 PAGE     2
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+DELAY_500MS. . . .  C ADDR   000CH   A   
+LED. . . . . . . .  B ADDR   00A0H.0 A   
+LOOP . . . . . . .  C ADDR   000FH   A   
+MAIN . . . . . . .  C ADDR   0000H   A   
+P2 . . . . . . . .  D ADDR   00A0H   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

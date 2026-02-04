@@ -1,0 +1,3 @@
+".\Objects\hien_1_so.obj" 
+TO ".\Objects\hien_1_so" 
+PRINT(".\Listings\hien_1_so.m51") RAMSIZE(256) 

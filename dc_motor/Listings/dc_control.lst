@@ -1,0 +1,50 @@
+A51 MACRO ASSEMBLER  DC_CONTROL                                                           02/04/2026 00:12:49 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.2.7.0
+OBJECT MODULE PLACED IN .\Objects\dc_control.obj
+ASSEMBLER INVOKED BY: C:\Keil_v5\C51\BIN\A51.EXE dc_control.a51 SET(SMALL) DEBUG PRINT(.\Listings\dc_control.lst) OBJECT
+                      (.\Objects\dc_control.obj) EP
+
+LOC  OBJ            LINE     SOURCE
+
+0000                   1     org 00h
+0000 D290              2     setb p1.0
+0002 D291              3     setb p1.1
+0004 D292              4     setb p1.2
+0006                   5     main:
+0006 309010            6             jnb p1.0, dung
+0009 309105            7             jnb p1.1, thuan
+000C 309206            8             jnb p1.2, nguoc
+000F 80F5              9             jmp main
+0011                  10     thuan:
+0011 D2A1             11             setb p2.1
+0013 C2A0             12             clr p2.0
+0015                  13     nguoc:
+0015 D2A0             14             setb p2.0
+0017 C2A1             15             clr p2.1
+0019                  16     dung:
+0019 C2A0             17             clr p2.0
+001B C2A1             18             clr p2.1
+001D 80E7             19             jmp main
+                      20     end
+A51 MACRO ASSEMBLER  DC_CONTROL                                                           02/04/2026 00:12:49 PAGE     2
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+DUNG . . . . . . .  C ADDR   0019H   A   
+MAIN . . . . . . .  C ADDR   0006H   A   
+NGUOC. . . . . . .  C ADDR   0015H   A   
+P1 . . . . . . . .  D ADDR   0090H   A   
+P2 . . . . . . . .  D ADDR   00A0H   A   
+THUAN. . . . . . .  C ADDR   0011H   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

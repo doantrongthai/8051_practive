@@ -1,0 +1,3 @@
+".\Objects\led_don.obj" 
+TO ".\Objects\led_don" 
+PRINT(".\Listings\led_don.m51") RAMSIZE(256) 

@@ -1,0 +1,3 @@
+".\Objects\sang_lan_luot_led.obj" 
+TO ".\Objects\sang_lan_luot_led" 
+PRINT(".\Listings\sang_lan_luot_led.m51") RAMSIZE(256) 

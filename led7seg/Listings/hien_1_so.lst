@@ -1,0 +1,65 @@
+A51 MACRO ASSEMBLER  HIEN_1_SO                                                            02/03/2026 17:09:34 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.2.7.0
+OBJECT MODULE PLACED IN .\Objects\hien_1_so.obj
+ASSEMBLER INVOKED BY: C:\Keil_v5\C51\BIN\A51.EXE hien_1_so.a51 SET(SMALL) DEBUG PRINT(.\Listings\hien_1_so.lst) OBJECT(.
+                      \Objects\hien_1_so.obj) EP
+
+LOC  OBJ            LINE     SOURCE
+
+0000                   1     org 00h
+0000 900027            2             mov dptr, #maled
+0003                   3     reset:
+0003 7800              4             mov r0,#0
+0005                   5     main:
+0005 E8                6             mov a,r0
+0006 75F00A            7             mov b,#10
+0009 84                8             div ab
+000A 93                9             movc a,@a+dptr
+000B F580             10             mov p0,a
+000D E5F0             11             mov a,b
+000F 93               12             movc a,@a+dptr
+0010 F5A0             13             mov p2,a
+0012 111A             14             call delay
+0014 08               15             inc r0
+0015 B864ED           16             cjne r0,#100, main
+0018 80E9             17             jmp reset
+001A                  18     delay:
+001A 7902             19             mov r1,#2
+001C                  20     delay1:
+001C 7AFF             21             mov r2,#255
+001E                  22     delay2:
+001E 7BFF             23             mov r3,#255
+0020 DBFE             24             djnz r3,$
+0022 DAFA             25             djnz r2,delay2
+0024 D9F6             26             djnz r1,delay1
+0026 22               27     ret
+0027                  28     maled:
+0027 C0F9A4B0         29             db 0c0h,0f9h,0a4h,0b0h,99h,92h,82h,0f8h,80h,90h
+002B 999282F8                
+002F 8090                    
+                      30     end
+A51 MACRO ASSEMBLER  HIEN_1_SO                                                            02/03/2026 17:09:34 PAGE     2
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+B. . . . . . . . .  D ADDR   00F0H   A   
+DELAY. . . . . . .  C ADDR   001AH   A   
+DELAY1 . . . . . .  C ADDR   001CH   A   
+DELAY2 . . . . . .  C ADDR   001EH   A   
+MAIN . . . . . . .  C ADDR   0005H   A   
+MALED. . . . . . .  C ADDR   0027H   A   
+P0 . . . . . . . .  D ADDR   0080H   A   
+P2 . . . . . . . .  D ADDR   00A0H   A   
+RESET. . . . . . .  C ADDR   0003H   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

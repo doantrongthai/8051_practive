@@ -1,0 +1,50 @@
+A51 MACRO ASSEMBLER  SANG_LAN_LUOT_LED                                                    02/03/2026 16:03:54 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.2.7.0
+OBJECT MODULE PLACED IN .\Objects\sang_lan_luot_led.obj
+ASSEMBLER INVOKED BY: C:\Keil_v5\C51\BIN\A51.EXE sang_lan_luot_led.a51 SET(SMALL) DEBUG PRINT(.\Listings\sang_lan_luot_l
+                      ed.lst) OBJECT(.\Objects\sang_lan_luot_led.obj) EP
+
+LOC  OBJ            LINE     SOURCE
+
+  00A0                 1     led_data equ p2
+0000                   2             org 00h
+0000                   3             main:
+0000 7400              4                     mov a, #0x00
+0002 D3                5                     setb c
+0003                   6             loop:
+0003 33                7                     rlc a
+0004 F4                8                     cpl a
+0005 F5A0              9                     mov led_data, a
+0007 F4               10                     cpl a
+0008 12000D           11                     lcall delay_500ms
+000B 80F6             12                     sjmp loop
+000D                  13             delay_500ms:
+000D 7550C8           14                     mov 50h, #200
+0010                  15             loop2:
+0010 7551FA           16                     mov 51h, #250
+0013 D551FD           17                     djnz 51h, $
+0016 D550F7           18                     djnz 50h, loop2
+0019 22               19             ret
+                      20     end
+A51 MACRO ASSEMBLER  SANG_LAN_LUOT_LED                                                    02/03/2026 16:03:54 PAGE     2
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+DELAY_500MS. . . .  C ADDR   000DH   A   
+LED_DATA . . . . .  D ADDR   00A0H   A   
+LOOP . . . . . . .  C ADDR   0003H   A   
+LOOP2. . . . . . .  C ADDR   0010H   A   
+MAIN . . . . . . .  C ADDR   0000H   A   
+P2 . . . . . . . .  D ADDR   00A0H   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

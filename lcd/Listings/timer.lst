@@ -1,0 +1,54 @@
+A51 MACRO ASSEMBLER  TIMER                                                                02/03/2026 23:27:58 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.2.7.0
+OBJECT MODULE PLACED IN .\Objects\timer.obj
+ASSEMBLER INVOKED BY: C:\Keil_v5\C51\BIN\A51.EXE timer.a51 SET(SMALL) DEBUG PRINT(.\Listings\timer.lst) OBJECT(.\Objects
+                      \timer.obj) EP
+
+LOC  OBJ            LINE     SOURCE
+
+0000                   1     org 00h
+                       2     
+0000                   3     MAIN:
+0000 758901            4             MOV TMOD,#01h
+0003                   5     LOOP:
+0003 B2B0              6             CPL P3.0
+0005 1109              7             ACALL DELAY500MS
+0007 80FA              8             JMP LOOP
+0009                   9     DELAY500MS:
+0009 780A             10             MOV R0,#10
+000B                  11     DELAY50MS:
+000B 758C3C           12             MOV TH0,#HIGH(-50000)
+000E 758AB0           13             MOV TL0,#LOW(-50000); doi voi chu ky may 1uS, 1 gia tri timer = 1uS
+0011 D28C             14             SETB TR0; timer hoat dong
+0013 308DFD           15             JNB TF0,$; doi den khi timer tran
+0016 C28C             16             CLR TR0
+0018 C28D             17             CLR TF0
+001A D8EF             18             DJNZ R0,DELAY50MS
+001C 22               19     RET
+                      20     END
+A51 MACRO ASSEMBLER  TIMER                                                                02/03/2026 23:27:58 PAGE     2
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+DELAY500MS . . . .  C ADDR   0009H   A   
+DELAY50MS. . . . .  C ADDR   000BH   A   
+LOOP . . . . . . .  C ADDR   0003H   A   
+MAIN . . . . . . .  C ADDR   0000H   A   
+P3 . . . . . . . .  D ADDR   00B0H   A   
+TF0. . . . . . . .  B ADDR   0088H.5 A   
+TH0. . . . . . . .  D ADDR   008CH   A   
+TL0. . . . . . . .  D ADDR   008AH   A   
+TMOD . . . . . . .  D ADDR   0089H   A   
+TR0. . . . . . . .  B ADDR   0088H.4 A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)
